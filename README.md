@@ -1,1 +1,59 @@
-# R36SHome
+# R36SHome v1.1 — GitHub Pages Edition
+
+Portal em português para divulgar e organizar ports, jogos, temas e ferramentas do R36S.
+O catálogo começa vazio. Não há postagens fictícias ou arquivos de jogos incluídos.
+
+## Teste offline
+
+1. Extraia o ZIP.
+2. Abra index.html em um navegador moderno.
+3. Abra admin.html (ou clique em "Painel de postagens" no rodapé).
+4. Cadastre o título, a categoria, o sistema, a versão, o tamanho, a descrição, a imagem de capa, as instruções e o link de download.
+5. Clique em "Salvar postagem". É possível editar e excluir as postagens no painel.
+6. Clique em "Exportar catálogo"; salve o arquivo posts.js na mesma pasta, substituindo o arquivo anterior.
+7. Recarregue index.html para conferir o resultado.
+   
+Os favoritos e os rascunhos são locais ao navegador. Exporte o catálogo regularmente como backup. A navegação offline funciona sem servidor; links e imagens hospedadas em serviços externos precisam de internet.
+
+## Primeira publicação no GitHub Pages
+
+1. Crie um repositório público chamado R36SHome na sua conta do GitHub (para hospedagem no plano gratuito).
+2. Envie os arquivos extraídos para a raiz da branch main, incluindo a pasta assets. O arquivo index.html deve ficar na raiz, não dentro de outra pasta.
+3. No repositório, acesse Settings > Pages.
+4. Em Build and deployment, selecione Deploy from a branch.
+5. Escolha main e /(root), depois Save.
+6. Aguarde a implantação e abra a URL exibida pelo GitHub Pages.
+7. O painel ficará no endereço do site seguido de /admin.html.
+
+Documentação oficial: https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
+
+## Deste ponto em diante: como postar
+
+1. Abra admin.html no site publicado.
+2. Crie ou edite as postagens no painel.
+3. Clique em Exportar catálogo. Guarde o arquivo baixado como posts.js.
+4. Clique em Abrir GitHub (configurado para DogsoulSX/R36SHome) ou abra seu repositório.
+5. Use Add file > Upload files, envie o novo posts.js à raiz e confirme o commit.
+6. Após a implantação do GitHub Pages, as alterações aparecerão para os visitantes.
+
+Não é preciso enviar novamente todos os arquivos. Para remoções e edições, repita o mesmo processo.
+
+## Segurança e alcance
+
+- GitHub Pages hospeda arquivos estáticos. Não existe um servidor administrativo com login próprio.
+- Qualquer visitante pode acessar a interface local do painel, mas não pode alterar o conteúdo público sem a permissão de escrita do GitHub.
+- O painel não pede tokens nem senhas. O commit no GitHub é o ato de publicar.
+- Posts.js é o catálogo público completo; para evitar sobrescrever conteúdo atualizado em outro navegador, recarregue a versão publicada antes de editar. Faça backups.
+- Imagens de capa enviadas pelo formulário são comprimidas e embutidas no catálogo. Para catálogos grandes, use URLs de imagens públicas que você tem direito de utilizar, evitando limites de armazenamento e de upload.
+- Hospede somente arquivos e links que você tem autorização para distribuir.
+
+## Estrutura
+
+- index.html: página pública
+- admin.html: painel de postagens
+- app.js / style.css: site público
+- admin.js / admin.css: painel
+- catalog.js: validação e utilitários de dados
+- posts.js: catálogo inicialmente vazio; é o único arquivo que precisa ser atualizado ao postar
+- assets/hero.webp: banner
+- .nojekyll: configuração para GitHub Pages

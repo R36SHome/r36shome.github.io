@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R36SHome — Sua casa de ports</title>
+<meta name="description" content="Explore ports, jogos e ferramentas para o R36S.">
+<meta name="theme-color" content="#08111f">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="topline"><span>PORTS PARA R36S</span><span class="top-separator"></span> <span>Projetos da comunidade &nbsp;·&nbsp; Downloads e guias</span></div>
+<header class="header"><div class="header-inner wrap">
+<a class="brand" href="#inicio" aria-label="R36SHome início"><span class="brand-mark" aria-hidden="true"><i class="roof"></i><i class="device"><i class="screen"></i><i class="dpad"></i><i class="buttons"></i><i class="sticks"></i></i></span><span class="wordmark">R36S<span>Home</span><small>PORTS &amp; RETRO GAMING</small></span></a>
+<nav id="nav" aria-label="Menu principal"><a class="active" href="#inicio">Início</a><a href="#catalogo" data-nav="Todos">Ports</a><a href="#catalogo" data-nav="Ferramentas">Ferramentas</a><a href="#guia">Instalação</a></nav>
+<div class="header-actions"><button class="icon-button" id="savedButton" title="Favoritos" aria-label="Ver favoritos"><span>♡</span><span id="savedCount">0</span></button><button class="mobile-menu" id="menuButton" aria-label="Abrir menu" aria-expanded="false">☰</button></div>
+</div></header>
+<main id="inicio">
+<section class="hero"><div class="hero-inner wrap"><div class="hero-content"><div class="eyebrow"><span class="pulse"></span> O universo do R36S em um só lugar</div><h1>Pequeno console.<br> <span>Grandes jogos.</span></h1><p>Descubra novos mundos no seu R36S. Explore ports nativos, projetos da comunidade e ferramentas para transformar a sua experiência portátil.</p><div class="hero-actions"><a class="btn primary" href="#catalogo"><span class="download-icon">↓</span> Explorar ports</a><a class="btn subtle" href="#guia">Como instalar</a></div><div class="hero-meta"><span>✓ Arch R</span><span>✓ PortMaster</span><span>✓ Comunidade</span></div></div></div><div class="hero-label"><span class="pulse"></span> R36S <span>HANDHELD</span></div></section>
+<div class="quick-wrap wrap"><section class="quick" aria-label="Acesso rápido">
+<a href="#catalogo" data-nav="Jogos"><span class="quick-icon">▣</span><span><strong>Ports de jogos</strong><small>Descubra o catálogo</small></span></a>
+<a href="#catalogo" data-nav="Ferramentas"><span class="quick-icon">⚙</span><span><strong>Ferramentas</strong><small>Personalize seu console</small></span></a>
+<a href="#guia"><span class="quick-icon">↧</span><span><strong>Guia de instalação</strong><small>Prepare seu R36S</small></span></a>
+<a href="https://portmaster.games/" target="_blank" rel="noopener"><span class="quick-icon">♧</span><span><strong>PortMaster</strong><small>Explore a comunidade</small></span></a>
+</section></div>
+<section class="catalog wrap" id="catalogo">
+<div class="section-top"><div><div class="eyebrow section-kicker">BIBLIOTECA R36S</div><h2>Explore os <span>ports</span></h2><p>Encontre o próximo jogo ou ferramenta para seu portátil.</p></div><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Buscar ports, jogos..." aria-label="Buscar ports"></label></div>
+<div class="filter-bar"><div id="filters" class="tabs" aria-label="Categorias"></div><div class="sort"><label for="sort">Ordenar:</label> <select id="sort"><option value="newest">Mais recentes</option><option value="az">Nome A–Z</option><option value="za">Nome Z–A</option></select></div></div>
+<div class="result-line"><span id="resultCount"></span><button id="clearFavorites" class="text-button" hidden>Voltar ao catálogo</button></div>
+<div class="cardgrid" id="cards"></div>
+<div id="empty" class="empty" hidden><div class="empty-icon">⌕</div><h3 id="emptyTitle">Em breve, novos ports</h3><p id="emptyText">O catálogo está sendo preparado.</p><button class="btn primary" id="reset">Limpar filtros</button></div>
+</section>
+<section class="guide-wrap" id="guia"><div class="wrap guide"><div class="guide-intro"><div class="eyebrow section-kicker">PRIMEIROS PASSOS</div><h2>Seu próximo jogo<br>começa aqui.</h2><p>Instale ports com segurança no seu R36S. Os requisitos podem variar de acordo com o sistema e o jogo.</p><a href="https://portmaster.games/" target="_blank" rel="noopener" class="btn subtle">Documentação PortMaster</a></div><div class="steps"><article><span>01</span><div><h3>Confira a compatibilidade</h3><p>Verifique seu sistema, arquitetura e requisitos na página do projeto.</p></div></article><article><span>02</span><div><h3>Baixe o port</h3><p>Acesse a fonte original e obtenha a versão indicada. Alguns jogos exigem arquivos originais adquiridos legalmente.</p></div></article><article><span>03</span><div><h3>Instale e jogue</h3><p>Siga o README ou as instruções do PortMaster e reinicie o menu de jogos quando necessário.</p></div></article></div></div></section>
+</main>
+<footer><div class="wrap footer-inner"><div><a class="brand footer-brand" href="#inicio"><span class="brand-mark" aria-hidden="true"><i class="roof"></i><i class="device"><i class="screen"></i><i class="dpad"></i><i class="buttons"></i><i class="sticks"></i></i></span><span class="wordmark">R36S<span>Home</span><small>PORTS &amp; RETRO GAMING</small></span></a><p>Feito para quem vive a nostalgia e descobre novos jogos.</p></div><div class="footer-links"><a href="#catalogo">Catálogo</a><a href="#guia">Instalação</a><a href="admin.html">Painel de postagens</a><a href="https://github.com/DogsoulSX" target="_blank" rel="noopener">DogsoulSX</a><a href="https://portmaster.games/" target="_blank" rel="noopener">PortMaster</a></div></div><div class="wrap copyright">© 2026 R36SHome. Portal independente, sem afiliação oficial aos fabricantes. </div></footer>
+<dialog id="detail"><button class="close" aria-label="Fechar detalhes" id="closeDetail">×</button><div id="detailContent"></div></dialog>
+<script src="posts.js"></script>
+<script src="catalog.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
