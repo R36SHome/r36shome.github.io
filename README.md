@@ -27,7 +27,17 @@ Os favoritos e os rascunhos são locais ao navegador. Exporte o catálogo regula
 
 Documentação oficial: https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
 
-## Deste ponto em diante: como postar
+## Publicação direta (recomendada)
+
+1. Acesse o painel em https://r36shome.github.io/admin.html e salve suas postagens.
+2. Crie um token fine-grained em https://github.com/settings/personal-access-tokens/new, escolha o repositório R36SHome/r36shome.github.io (somente ele), defina uma expiração curta e conceda Contents: Read and write. Essa permissão alcança o conteúdo do repositório, não apenas posts.js.
+3. Clique em Publicar no GitHub. Cole o token exclusivamente no formulário HTTPS do painel e clique em Enviar e publicar.
+4. O painel consulta a versão remota de posts.js, impede sobrescrita quando a versão mudou, e envia um commit somente desse arquivo.
+5. Depois que o GitHub Pages terminar a implantação, as postagens aparecerão no site.
+
+O token não é salvo pelo código do painel. Não compartilhe o token em mensagens ou arquivos públicos. Revogue-o no GitHub caso haja suspeita de exposição. O painel exige o token a cada envio.
+
+## Deste ponto em diante: publicação manual (alternativa)
 
 1. Abra admin.html no site publicado.
 2. Crie ou edite as postagens no painel.
@@ -42,7 +52,7 @@ Não é preciso enviar novamente todos os arquivos. Para remoções e edições,
 
 - GitHub Pages hospeda arquivos estáticos. Não existe um servidor administrativo com login próprio.
 - Qualquer visitante pode acessar a interface local do painel, mas não pode alterar o conteúdo público sem a permissão de escrita do GitHub.
-- O painel não pede tokens nem senhas. O commit no GitHub é o ato de publicar.
+- A publicação direta pede um token fine-grained a cada envio, exclusivamente no painel HTTPS, e usa a API do GitHub. O token não é gravado pelo aplicativo em localStorage, posts.js ou código público. A publicação manual permanece disponível sem token no painel. O commit no GitHub é o ato de publicar.
 - Posts.js é o catálogo público completo; para evitar sobrescrever conteúdo atualizado em outro navegador, recarregue a versão publicada antes de editar. Faça backups.
 - Imagens de capa enviadas pelo formulário são comprimidas e embutidas no catálogo. Para catálogos grandes, use URLs de imagens públicas que você tem direito de utilizar, evitando limites de armazenamento e de upload.
 - Hospede somente arquivos e links que você tem autorização para distribuir.
@@ -57,3 +67,5 @@ Não é preciso enviar novamente todos os arquivos. Para remoções e edições,
 - posts.js: catálogo inicialmente vazio; é o único arquivo que precisa ser atualizado ao postar
 - assets/hero.webp: banner
 - .nojekyll: configuração para GitHub Pages
+
+- github-publish.js: integração direta com a API de conteúdo do GitHub.
