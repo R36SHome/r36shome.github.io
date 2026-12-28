@@ -1,4 +1,4 @@
-# R36SHome v1.3.1 — GitHub Pages Edition
+# R36SHome v1.4 — GitHub Pages Edition
 
 Portal em português para divulgar e organizar ports, jogos, temas e ferramentas do R36S.
 O catálogo contém as postagens cadastradas pelo administrador. Não há postagens fictícias ou arquivos de jogos incluídos.
@@ -26,6 +26,12 @@ Os favoritos e os rascunhos são locais ao navegador. Exporte o catálogo regula
 7. O site será https://r36shome.github.io/ e o painel será https://r36shome.github.io/admin.html.
 
 Documentação oficial: https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
+
+## Banners da página inicial (v1.4)
+
+O carrossel apresenta três destaques (ports, Pocket Native 3DS e ferramentas), com troca de slides a cada sete segundos, controles manuais e suporte a gestos no celular. A reprodução para ao interagir com os controles, pausar o carrossel ou ocultar a página; quem prefere movimento reduzido pode navegar manualmente.
+
+Os banners são arquivos WebP locais em `assets/`. Para alterar as artes ou os textos, edite os slides no `index.html`; os estilos e o comportamento ficam em `hero-slider.css` e `hero-slider.js`.
 
 ## Gerenciamento de postagens (v1.3)
 
