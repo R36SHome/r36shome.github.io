@@ -9,7 +9,7 @@
     const value = String(v || "").trim();
     return /^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(value) && value.length <= 550000 ? value : http(value);
   };
-  const types = ["Jogos","Ferramentas","Temas","Outros"];
+  const types = ["Jogos","Ferramentas","Temas","Pocket Native 3DS","Outros"];
   const platforms = ["Arch R","PortMaster","ArkOS","AmberELEC","DarkOS","ROCKNIX","R36S","Outros"];
   const limited = (v,n) => String(v ?? "").trim().slice(0,n);
   const normalize = p => {

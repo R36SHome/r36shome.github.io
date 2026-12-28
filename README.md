@@ -1,7 +1,7 @@
-# R36SHome v1.1 — GitHub Pages Edition
+# R36SHome v1.3 — GitHub Pages Edition
 
 Portal em português para divulgar e organizar ports, jogos, temas e ferramentas do R36S.
-O catálogo começa vazio. Não há postagens fictícias ou arquivos de jogos incluídos.
+O catálogo contém as postagens cadastradas pelo administrador. Não há postagens fictícias ou arquivos de jogos incluídos.
 
 ## Teste offline
 
@@ -26,6 +26,15 @@ Os favoritos e os rascunhos são locais ao navegador. Exporte o catálogo regula
 7. O site será https://r36shome.github.io/ e o painel será https://r36shome.github.io/admin.html.
 
 Documentação oficial: https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
+
+## Gerenciamento de postagens (v1.3)
+
+- O painel consulta o catálogo público na API do GitHub ao abrir, ao retornar à aba e periodicamente enquanto visível, sem token para leitura.
+- Use **Sincronizar agora** para atualizar manualmente. O modo offline continua disponível.
+- Os indicadores distinguem publicações confirmadas no GitHub, novos rascunhos, alterações pendentes, exclusões pendentes e conflitos.
+- Rascunhos locais são preservados. Se a mesma postagem mudar no GitHub e no rascunho, compare as versões e escolha manter o rascunho ou usar o GitHub antes de publicar. Alterações em postagens distintas são combinadas.
+- A categoria **Pocket Native 3DS** está disponível no catálogo público e no formulário.
+- A confirmação de publicação se refere ao commit no GitHub; a atualização do Pages pode levar alguns minutos.
 
 ## Publicação direta (recomendada)
 
@@ -64,7 +73,7 @@ Não é preciso enviar novamente todos os arquivos. Para remoções e edições,
 - app.js / style.css: site público
 - admin.js / admin.css: painel
 - catalog.js: validação e utilitários de dados
-- posts.js: catálogo inicialmente vazio; é o único arquivo que precisa ser atualizado ao postar
+- posts.js: catálogo público; é o único arquivo que precisa ser atualizado ao postar
 - assets/hero.webp: banner
 - .nojekyll: configuração para GitHub Pages
 
