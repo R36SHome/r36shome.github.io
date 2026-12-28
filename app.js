@@ -2,7 +2,7 @@ const {esc,http,image,normalizeList,dateLabel,parseFile,types}=window.R36SCatalo
 let ports=[];
 let catalogState="loading",catalogRefresh=null,lastCatalogRefresh=0;
 const $=id=>document.getElementById(id);
-const categories=["Todos",...types.filter(t=>t!=="Outros"),"PortMaster","Arch R","Outros"];
+const categories=["Todos",...types.filter(t=>t!=="Outros"),"PortMaster","ArcherOS","Outros"];
 let category="Todos",savedOnly=false,favs=new Set();
 try{favs=new Set(JSON.parse(localStorage.getItem("r36shome-favs-v2")||"[]"))}catch{}
 const cover=(p,modal=false)=>`<div class="cover ${!p.cover?"cover-fallback":""} ${modal?"modal-cover":""}">${p.cover?`<img class="cover-image" src="${esc(image(p.cover))}" alt="Capa de ${esc(p.name)}" loading="lazy">`:`<span class="tile-letter">${esc(p.name.slice(0,2))}</span>`}<span class="card-tag">${esc(p.tag||p.type)}</span>${modal?"":`<button class="fav ${favs.has(p.id)?"active":""}" data-fav="${esc(p.id)}" aria-label="${favs.has(p.id)?"Remover dos":"Adicionar aos"} favoritos" aria-pressed="${favs.has(p.id)}">${favs.has(p.id)?"♥":"♡"}</button>`}</div>`;

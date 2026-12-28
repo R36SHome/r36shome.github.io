@@ -84,7 +84,7 @@ async function syncCatalog(manual=false){
     syncConfirmed=false;
   }finally{lastSync=Date.now();syncing=false;renderList()}
 }
-function resetForm(){imageRequest++;editing=null;uploaded="";formTouched=false;$("postForm").reset();$("type").value="Jogos";$("platform").value="Arch R";$("date").value=today();$("fileInfo").textContent="PNG, JPG ou WebP";$("formTitle").textContent="Nova postagem";$("submit").textContent="Salvar postagem";$("cancelEdit").hidden=true;preview()}
+function resetForm(){imageRequest++;editing=null;uploaded="";formTouched=false;$("postForm").reset();$("type").value="Jogos";$("platform").value="ArcherOS";$("date").value=today();$("fileInfo").textContent="PNG, JPG ou WebP";$("formTitle").textContent="Nova postagem";$("submit").textContent="Salvar postagem";$("cancelEdit").hidden=true;preview()}
 function edit(p){resetForm();editing=p.id;for(const k of keys)$(k).value=p[k]||"";if(p.cover.startsWith("data:")){uploaded=p.cover;$("fileInfo").textContent="Capa atual carregada"}else $("coverUrl").value=p.cover;$("formTitle").textContent="Editar postagem";$("submit").textContent="Salvar alterações";$("cancelEdit").hidden=false;preview();$("formTitle").scrollIntoView({behavior:"smooth",block:"center"})}
 function changeList(){const ok=stash();renderList();return ok}
 $("postForm").addEventListener("input",()=>{formTouched=true;preview();$("restore").disabled=false});

@@ -1,4 +1,4 @@
-# R36SHome v1.3 — GitHub Pages Edition
+# R36SHome v1.3.1 — GitHub Pages Edition
 
 Portal em português para divulgar e organizar ports, jogos, temas e ferramentas do R36S.
 O catálogo contém as postagens cadastradas pelo administrador. Não há postagens fictícias ou arquivos de jogos incluídos.
@@ -33,6 +33,7 @@ Documentação oficial: https://docs.github.com/en/pages/getting-started-with-gi
 - Use **Sincronizar agora** para atualizar manualmente. O modo offline continua disponível.
 - Os indicadores distinguem publicações confirmadas no GitHub, novos rascunhos, alterações pendentes, exclusões pendentes e conflitos.
 - Rascunhos locais são preservados. Se a mesma postagem mudar no GitHub e no rascunho, compare as versões e escolha manter o rascunho ou usar o GitHub antes de publicar. Alterações em postagens distintas são combinadas.
+- O sistema **ArcherOS** está disponível no site e no painel; rascunhos e catálogos com a nomenclatura anterior são convertidos automaticamente.
 - A categoria **Pocket Native 3DS** está disponível no catálogo público e no formulário.
 - A confirmação de publicação se refere ao commit no GitHub; a atualização do Pages pode levar alguns minutos.
 
