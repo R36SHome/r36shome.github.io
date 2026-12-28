@@ -17,13 +17,13 @@ Os favoritos e os rascunhos são locais ao navegador. Exporte o catálogo regula
 
 ## Primeira publicação no GitHub Pages
 
-1. Crie um repositório público chamado R36SHome na sua conta do GitHub (para hospedagem no plano gratuito).
+1. Crie um repositório público chamado r36shome.github.io na sua conta do GitHub (para hospedagem no plano gratuito).
 2. Envie os arquivos extraídos para a raiz da branch main, incluindo a pasta assets. O arquivo index.html deve ficar na raiz, não dentro de outra pasta.
 3. No repositório, acesse Settings > Pages.
 4. Em Build and deployment, selecione Deploy from a branch.
 5. Escolha main e /(root), depois Save.
 6. Aguarde a implantação e abra a URL exibida pelo GitHub Pages.
-7. O painel ficará no endereço do site seguido de /admin.html.
+7. O site será https://r36shome.github.io/ e o painel será https://r36shome.github.io/admin.html.
 
 Documentação oficial: https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
 
@@ -32,7 +32,7 @@ Documentação oficial: https://docs.github.com/en/pages/getting-started-with-gi
 1. Abra admin.html no site publicado.
 2. Crie ou edite as postagens no painel.
 3. Clique em Exportar catálogo. Guarde o arquivo baixado como posts.js.
-4. Clique em Abrir GitHub (configurado para DogsoulSX/R36SHome) ou abra seu repositório.
+4. Clique em Abrir GitHub (configurado para R36SHome/r36shome.github.io) ou abra seu repositório.
 5. Use Add file > Upload files, envie o novo posts.js à raiz e confirme o commit.
 6. Após a implantação do GitHub Pages, as alterações aparecerão para os visitantes.
 
