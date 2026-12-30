@@ -1,7 +1,7 @@
 window.R36S_POSTS = [
   {
     "id": "post-myak9ph9-d42fx7",
-    "name": "Limbo",
+    "name": "Limbo 1.0",
     "type": "Jogos",
     "platform": "R36S",
     "genre": "Aventura",
