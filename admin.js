@@ -1,12 +1,14 @@
 const {esc,http,image,normalize,normalizeList,dateLabel,dataFile,parseFile,types,platforms}=window.R36SCatalog;
 const $=id=>document.getElementById(id);
-const {samePost,byId,reconcile,postStatus}=window.R36SAdminSync;
+const {samePost,byId,reconcile,postStatus,deliveryStatus,deliveryDiff}=window.R36SAdminSync;
 let published=normalizeList(window.R36S_POSTS);
 const storageKey="r36shome-admin-draft-v11";
 let signature=dataFile(published);
 let posts=published.slice(), editing=null, uploaded="", imageRequest=0, dirty=false, formTouched=false;
 let conflicts=[],syncing=false,syncConfirmed=false,lastSync=0,publishing=false;
 const offline=location.protocol==="file:";
+const officialSite=location.protocol==="https:"&&location.hostname==="r36shome.github.io";
+let siteCatalog=null,siteBusy=false,siteChecked=0,siteFailed=false;
 function status(text,error=false){$("status").textContent=text;$("status").classList.toggle("error",error)}
 try{
   const stored=JSON.parse(localStorage.getItem(storageKey)||"null");
@@ -39,24 +41,56 @@ for(const v of types)$("type").add(new Option(v,v));for(const v of platforms)$("
 const keys=["name","type","platform","genre","origin","version","size","date","tag","desc","url","notes"];
 function collect(){const obj={id:editing||"preview",cover:$("coverUrl").value.trim()||uploaded};for(const key of keys)obj[key]=$(key).value;return obj}
 function preview(){const p=collect(),cov=image(p.cover);$("preview").innerHTML=`<div class="cover ${cov?"":"cover-fallback"}">${cov?`<img class="cover-image" src="${esc(cov)}" alt="Prévia da capa">`:`<span class="tile-letter">${esc((p.name||"R36S").slice(0,2))}</span>`}<span class="card-tag">${esc(p.tag||p.type)}</span></div><div class="card-body"><div class="card-meta">${[p.platform,p.genre,p.version,p.size].filter(Boolean).map(v=>`<span>${esc(v)}</span>`).join("")}</div><h3>${esc(p.name||"Título da postagem")}</h3><small class="post-date">${esc(dateLabel(p.date))}</small><p class="post-description">${esc(p.desc||"A descrição será exibida aqui.")}</p><span class="btn primary">↓ Download</span></div>`}
-const labels={published:"Publicado",draft:"Novo rascunho",changed:"Alterações pendentes",deleted:"Exclusão pendente",conflict:"Conflito"};
+const labels={published:"Disponível no site",awaiting:"No GitHub · aguardando site",unverified:"No GitHub · site não verificado",known:"Versão conhecida",draft:"Novo rascunho",changed:"Alterações pendentes",deleted:"Exclusão pendente",conflict:"Conflito"};
 function renderList(){
   const live=byId(published),local=byId(posts);
   const rows=[...posts.map(p=>({p,remote:live.get(p.id)})),...published.filter(p=>!local.has(p.id)).map(remote=>({p:null,remote}))];
-  const counts={published:0,draft:0,changed:0,deleted:0,conflict:0};
+  const counts=Object.fromEntries(Object.keys(labels).map(key=>[key,0]));
+  const siteMap=siteCatalog===null?null:byId(siteCatalog);
   $("postCount").textContent=posts.length;
   $("postList").innerHTML=rows.length?rows.map(({p,remote})=>{
-    const item=p||remote,state=postStatus(p,remote,conflicts);counts[state]++;
-    const badge=state==="published"&&!syncConfirmed?"Versão conhecida":labels[state];
+    const item=p||remote,state=deliveryStatus(postStatus(p,remote,conflicts),syncConfirmed,siteMap,remote);counts[state]++;
+    const badge=labels[state];
     const actions=p?`<button data-edit="${esc(item.id)}" type="button">Editar</button><button class="delete" data-delete="${esc(item.id)}" type="button">Excluir</button>`:`<button data-undo="${esc(item.id)}" type="button">Desfazer</button>`;
     const remoteSummary=remote?`${remote.name} · ${remote.platform} · ${remote.type}${remote.version?" · "+remote.version:""}`:"Postagem removida no GitHub";
     return `<div class="post-row ${!p?"pending-delete":""} ${state==="conflict"?"has-conflict":""}">${item.cover?`<img class="post-thumb" src="${esc(image(item.cover))}" alt="">`:`<span class="post-thumb">${esc(item.name.slice(0,2))}</span>`}<div class="post-info"><strong>${esc(item.name)}</strong><small>${esc(item.platform)} · ${esc(item.type)}${item.version?" · "+esc(item.version):""}</small><span class="post-state ${state}">${badge}</span></div><div class="post-actions">${actions}</div>${state==="conflict"?`<div class="conflict-detail">O GitHub e seu rascunho foram alterados. GitHub: ${esc(remoteSummary)}. <a href="https://github.com/R36SHome/r36shome.github.io/blob/main/posts.js" target="_blank" rel="noopener noreferrer">Consultar arquivo</a></div><div class="conflict-actions"><button data-keep="${esc(item.id)}" type="button">Manter rascunho</button><button data-remote="${esc(item.id)}" type="button">Usar GitHub</button></div>`:""}</div>`;
   }).join(""):`<div class="empty-list">Nenhuma postagem cadastrada. Preencha o formulário para criar a primeira.</div>`;
-  $("postStats").innerHTML=Object.entries(counts).filter(([,n])=>n>0).map(([state,n])=>`<span class="post-state ${state}">${n} · ${state==="published"&&!syncConfirmed?"Versão conhecida":labels[state]}</span>`).join("");
+  $("postStats").innerHTML=Object.entries(counts).filter(([,n])=>n>0).map(([state,n])=>`<span class="post-state ${state}">${n} · ${labels[state]}</span>`).join("");
   $("draftHint").textContent=conflicts.length?"Resolva os conflitos antes de publicar. Seus rascunhos foram preservados.":dirty?"Há alterações locais. Publique no GitHub ou exporte um backup.":syncConfirmed?"Catálogo sincronizado com o GitHub. Nenhuma alteração local.":"Catálogo local carregado. A versão remota ainda não foi confirmada.";
   $("publishDirect").disabled=publishing||syncing||conflicts.length>0||!dirty||offline;
   $("restore").disabled=publishing||syncing||(!dirty&&!formTouched&&!editing);
   $("syncNow").disabled=offline||syncing||publishing;
+  renderSiteStatus();
+}
+function renderSiteStatus(){
+  const el=$("siteState"),detail=$("siteDetail");
+  $("checkSite").disabled=!officialSite||siteBusy;
+  let message,state,description="";
+  if(!officialSite){message="Verificação disponível no site oficial";state="error";description="Abra https://r36shome.github.io/admin.html.";}
+  else if(siteBusy){message="Verificando catálogo público…";state="loading";}
+  else if(siteFailed){message="Não foi possível verificar o site";state="error";description="O catálogo do GitHub permanece intacto. Tente novamente.";}
+  else if(siteCatalog===null){message="Aguardando verificação do site…";state="loading";}
+  else if(!syncConfirmed){message="Site consultado · GitHub não confirmado";state="error";description="Sincronize o GitHub para comparar as duas versões.";}
+  else {
+    const diff=deliveryDiff(published,siteCatalog);
+    if(diff.match){message="Catálogo atualizado no site";state="success";description=siteCatalog.length+" postagem(ns) confirmada(s) no catálogo público.";}
+    else {message="Aguardando atualização do site";state="error";description=[diff.pending?diff.pending+" postagem(ns) nova(s) ou alterada(s) ainda não confirmada(s) no site.":"",diff.removed?diff.removed+" exclusão(ões) ainda não refletida(s).":"",diff.orderChanged?"A ordem do catálogo ainda está diferente.":""].filter(Boolean).join(" ")+" Não publique novamente só por causa deste atraso.";}
+  }
+  if(siteChecked&&!siteBusy)description+=(description?" ":"")+"Última verificação: "+new Date(siteChecked).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit",second:"2-digit"})+".";
+  el.textContent=message;el.dataset.state=state;detail.textContent=description;
+}
+async function checkPublicSite(){
+  if(!officialSite||siteBusy)return;
+  siteBusy=true;renderSiteStatus();
+  try{
+    const url=new URL("posts.js",location.href);url.searchParams.set("fresh",String(Date.now()));
+    const response=await fetch(url.href,{cache:"no-store",credentials:"same-origin",redirect:"error",signal:typeof AbortSignal!=="undefined"&&AbortSignal.timeout?AbortSignal.timeout(15000):undefined});
+    if(!response.ok)throw new Error("HTTP "+response.status);
+    const raw=await response.text();
+    if(!/^\s*window\.R36S_POSTS\s*=/.test(raw))throw new Error("Catálogo público inválido");
+    siteCatalog=parseFile(raw);siteFailed=false;
+  }catch{siteCatalog=null;siteFailed=true;}
+  finally{siteBusy=false;siteChecked=Date.now();renderList();}
 }
 function setSync(text,state){$("syncState").textContent=text;$("syncState").dataset.state=state}
 function activeForm(){return !!editing||formTouched}
@@ -82,7 +116,7 @@ async function syncCatalog(manual=false){
     setSync("Não foi possível sincronizar · catálogo local","error");
     if(manual)status(e.message||"Falha ao consultar o GitHub.",true);
     syncConfirmed=false;
-  }finally{lastSync=Date.now();syncing=false;renderList()}
+  }finally{lastSync=Date.now();syncing=false;renderList();checkPublicSite()}
 }
 function resetForm(){imageRequest++;editing=null;uploaded="";formTouched=false;$("postForm").reset();$("type").value="Jogos";$("platform").value="ArcherOS";$("date").value=today();$("fileInfo").textContent="PNG, JPG ou WebP";$("formTitle").textContent="Nova postagem";$("submit").textContent="Salvar postagem";$("cancelEdit").hidden=true;preview()}
 function edit(p){resetForm();editing=p.id;for(const k of keys)$(k).value=p[k]||"";if(p.cover.startsWith("data:")){uploaded=p.cover;$("fileInfo").textContent="Capa atual carregada"}else $("coverUrl").value=p.cover;$("formTitle").textContent="Editar postagem";$("submit").textContent="Salvar alterações";$("cancelEdit").hidden=false;preview();$("formTitle").scrollIntoView({behavior:"smooth",block:"center"})}
@@ -137,6 +171,7 @@ $("restore").addEventListener("click",()=>{
   posts=published.slice();conflicts=[];resetForm();if(changeList())status("Rascunhos descartados.");syncCatalog();
 });
 $("syncNow").addEventListener("click",()=>syncCatalog(true));
+$("checkSite").addEventListener("click",checkPublicSite);
 $("export").addEventListener("click",()=>{const data=dataFile(posts);let blob=new Blob([data],{type:"text/javascript;charset=utf-8"});let url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="posts.js";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);status(conflicts.length?"Backup do rascunho exportado. Resolva os conflitos antes de enviar o arquivo ao GitHub.":"Catálogo exportado. Envie o arquivo posts.js para a raiz do repositório do GitHub e faça o commit.")});
 $("import").addEventListener("change",async()=>{const f=$("import").files[0];if(!f)return;try{const result=parseFile(await f.text());if(confirm("Substituir o rascunho por "+result.length+" postagem(ns) do arquivo?")){posts=result;resetForm();if(changeList())status("Catálogo importado.")}}catch(e){status("Arquivo inválido: "+e.message,true)}finally{$("import").value=""}});
 resetForm();renderList();
@@ -168,10 +203,10 @@ publishForm.addEventListener("submit",async e=>{
   try{
     const result=await window.R36SGitHub.publish(token,signature,snapshot);
     published=snapshot;signature=dataFile(published);conflicts=[];syncConfirmed=true;lastSync=Date.now();
-    setSync("Publicação confirmada no GitHub · "+new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}),"success");
+    setSync("Catálogo salvo no GitHub · "+new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}),"success");
     const localSaved=stash();renderList();
-    status((result.already?"O catálogo já está atualizado no GitHub.":"Catálogo enviado com sucesso! O GitHub Pages atualizará o site automaticamente.")+(localSaved?"":" Exporte uma cópia local se quiser manter um backup."));
-    publishing=false;closePublish();
+    status((result.already?"O catálogo já está atualizado no GitHub.":"Catálogo gravado no GitHub. Aguarde a confirmação de disponibilidade no site abaixo.")+(localSaved?"":" Exporte uma cópia local se quiser manter um backup."));
+    publishing=false;closePublish();checkPublicSite();
     $("status").scrollIntoView({behavior:"smooth",block:"center"});
   }catch(e){showPublishError(e instanceof Error?e.message:"Não foi possível concluir a publicação.")}
   finally{token="";publishing=false;$("confirmPublish").disabled=false;$("cancelPublish").disabled=false;$("publishToken").disabled=false;$("confirmPublish").textContent="Enviar e publicar";renderList()}
@@ -182,4 +217,14 @@ function autoSync(){if(document.visibilityState==="visible"&&Date.now()-lastSync
 document.addEventListener("visibilitychange",autoSync);
 window.addEventListener("focus",autoSync);
 if(!offline)setInterval(autoSync,120000);
+function autoCheckSite(){
+  const interval=siteCatalog!==null&&syncConfirmed&&deliveryDiff(published,siteCatalog).match?120000:30000;
+  if(document.visibilityState==="visible"&&Date.now()-siteChecked>=interval)checkPublicSite();
+}
+if(officialSite){
+  setInterval(autoCheckSite,15000);
+  document.addEventListener("visibilitychange",autoCheckSite);
+  window.addEventListener("focus",autoCheckSite);
+  checkPublicSite();
+}
 syncCatalog();

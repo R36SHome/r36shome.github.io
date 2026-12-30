@@ -26,5 +26,19 @@
     if(!remote)return "draft";
     return samePost(p,remote)?"published":"changed";
   }
-  window.R36SAdminSync={samePost,byId,reconcile,postStatus};
+  // O repositório e o site são fontes distintas. Compare o conteúdo, não a data.
+  function deliveryStatus(state,githubConfirmed,siteMap,remote){
+    if(state!=="published")return state;
+    if(!githubConfirmed)return "known";
+    if(!siteMap)return "unverified";
+    return samePost(remote,siteMap.get(remote.id))?"published":"awaiting";
+  }
+  function deliveryDiff(repository,site){
+    const repo=byId(repository),online=byId(site);
+    const pending=repository.filter(p=>!samePost(p,online.get(p.id))).length;
+    const removed=site.filter(p=>!repo.has(p.id)).length;
+    const orderChanged=!pending&&!removed&&repository.some((p,i)=>p.id!==site[i]?.id);
+    return {pending,removed,orderChanged,match:!pending&&!removed&&!orderChanged};
+  }
+  window.R36SAdminSync={samePost,byId,reconcile,postStatus,deliveryStatus,deliveryDiff};
 })();
