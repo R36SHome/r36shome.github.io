@@ -7,7 +7,9 @@ let signature=dataFile(published);
 let posts=published.slice(), editing=null, uploaded="", imageRequest=0, dirty=false, formTouched=false;
 let conflicts=[],syncing=false,syncConfirmed=false,lastSync=0,publishing=false;
 const offline=location.protocol==="file:";
-const officialSite=location.protocol==="https:"&&location.hostname==="r36shome.github.io";
+const officialSite=location.protocol==="https:"&&["r36shome.github.io","r36shome.pages.dev"].includes(location.hostname);
+const cloudflareSite=officialSite&&location.hostname==="r36shome.pages.dev";
+if(cloudflareSite){$("deploymentLink").href="https://dash.cloudflare.com/?to=/:account/pages/view/r36shome";$("deploymentLink").textContent="Ver implantação na Cloudflare";}
 let siteCatalog=null,siteBusy=false,siteChecked=0,siteFailed=false;
 function status(text,error=false){$("status").textContent=text;$("status").classList.toggle("error",error)}
 try{
@@ -66,7 +68,7 @@ function renderSiteStatus(){
   const el=$("siteState"),detail=$("siteDetail");
   $("checkSite").disabled=!officialSite||siteBusy;
   let message,state,description="";
-  if(!officialSite){message="Verificação disponível no site oficial";state="error";description="Abra https://r36shome.github.io/admin.html.";}
+  if(!officialSite){message="Verificação disponível no site oficial";state="error";description="Abra https://r36shome.pages.dev/admin.html ou https://r36shome.github.io/admin.html.";}
   else if(siteBusy){message="Verificando catálogo público…";state="loading";}
   else if(siteFailed){message="Não foi possível verificar o site";state="error";description="O catálogo do GitHub permanece intacto. Tente novamente.";}
   else if(siteCatalog===null){message="Aguardando verificação do site…";state="loading";}
@@ -185,7 +187,7 @@ $("publishDirect").addEventListener("click",()=>{
   if(activeForm()){status("Salve ou cancele a edição em andamento antes de publicar.",true);return}
   if(conflicts.length||syncing||!dirty||offline)return;
   hidePublishError();$("publishToken").value="";
-  $("publishSummary").textContent=posts.length+" postagem(ns) no catálogo final. O GitHub Pages pode demorar alguns minutos para exibir as alterações.";
+  $("publishSummary").textContent=posts.length+" postagem(ns) no catálogo final. A hospedagem pode demorar alguns minutos para exibir as alterações.";
   publishDialog.showModal()
 });
 $("cancelPublish").addEventListener("click",closePublish);
